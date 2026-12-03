@@ -54,13 +54,7 @@ namespace SmartHRM.GUI
             factories[Const.M_ORG] = () => new OrgChartForm();
             factories[Const.M_POSITION] = () => CrudForm.For(new PositionBUS(), "Danh mục chức vụ");
             factories[Const.M_EMPLOYEE] = () => CrudForm.For(new EmployeeBUS(), "Hồ sơ nhân viên");
-            factories[Const.M_CONTRACT] = () =>
-            {
-                var bus = new ContractBUS();
-                var f = CrudForm.For(bus, "Hợp đồng lao động");
-                f.AddToolAction("⚠ HĐ sắp hết hạn", () => ShowExpiringContracts(bus));
-                return f;
-            };
+            factories[Const.M_CONTRACT] = () => new ContractForm();
             factories[Const.M_RECREQ] = () =>
             {
                 var bus = new RecruitmentBUS();
